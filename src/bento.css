@@ -1,0 +1,95 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  padding: clamp(3rem, 7vw, 5rem) var(--pad);
+  background: var(--green);
+}
+.food {
+  grid-column: span 2;
+  min-height: 20rem;
+  padding: 1.5rem;
+  display: grid;
+  grid-template: "title title" auto "img img" 1fr "info info" auto / auto 1fr;
+  gap: 1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: transform 0.25s;
+}
+.food.wide {
+  grid-column: span 3;
+  grid-template: "title img" 1fr "info img" auto / auto 1fr;
+}
+.food.lime {
+  background: #f4fbc2;
+}
+.food h3 {
+  grid-area: title;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+}
+.food-img {
+  grid-area: img;
+  position: relative;
+  min-height: 10rem;
+  font-size: 7rem;
+}
+.food-img img,
+.food-img span {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+.food-img span {
+  display: grid;
+  place-items: center;
+}
+.food-info {
+  grid-area: info;
+  align-self: end;
+}
+.food-info p {
+  margin-bottom: 0.75rem;
+  font: 800 1.25rem var(--font-display);
+}
+
+@media (hover: hover) {
+  .food:hover {
+    transform: translateY(-0.4rem);
+  }
+  .food:hover :is(img, .food-img span) {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+@media (max-width: 900px) {
+  .food,
+  .food.wide {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 600px) {
+  .food,
+  .food.wide {
+    min-height: 17.5rem;
+    grid-template: "title title" auto "img img" 1fr "info info" auto / auto 1fr;
+  }
+}
+/* lebih ringkas */
+@media (min-width: 901px) {
+  .bento {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+  .food {
+    min-height: 16rem;
+  }
+  .food-img {
+    min-height: 7rem;
+    font-size: 5.5rem;
+  }
+  .food h3 {
+    font-size: 1.6rem;
+  }
+}

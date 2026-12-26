@@ -1,0 +1,169 @@
+.craving {
+  padding: clamp(3rem, 8vw, 6rem) var(--pad);
+  background: var(--cream);
+}
+.craving-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.craving h2 {
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+}
+.craving h2 .accent {
+  color: var(--orange);
+  font-size: 1.2em;
+}
+.badge {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.75rem;
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--green);
+}
+.arrows button:last-child {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.cards {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0;
+  scrollbar-width: none;
+}
+.card {
+  flex: 1 0 clamp(9rem, 13vw, 15rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--green);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.card.active {
+  background: var(--orange);
+  color: #fff;
+}
+.card-img {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  font-size: 4rem;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.card-img img.compact {
+  width: 78%;
+  height: 78%;
+}
+.card strong {
+  font-family: var(--font-display);
+}
+/* hover */
+.cards {
+  padding: 0.75rem 0 2rem;
+}
+.card {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background 0.2s,
+    color 0.2s;
+}
+.card-img img {
+  transition: transform 0.3s;
+}
+.card:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1rem 1.5rem -0.75rem #0b5d3b55;
+  }
+  .card:hover .card-img img {
+    transform: scale(1.1) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-img img {
+    transition: none;
+  }
+}
+/* hover */
+.cards {
+  padding: 0.75rem 0 2rem;
+}
+.card {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background 0.2s,
+    color 0.2s;
+}
+.card-img img {
+  transition: transform 0.3s;
+}
+.card:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1rem 1.5rem -0.75rem #0b5d3b55;
+  }
+  .card:hover .card-img img {
+    transform: scale(1.1) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-img img {
+    transition: none;
+  }
+}
+/* hover warna */
+@media (hover: hover) {
+  .card:hover {
+    background: var(--orange);
+    color: #fff;
+  }
+}

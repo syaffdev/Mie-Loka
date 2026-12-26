@@ -1,0 +1,72 @@
+.cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: var(--cream);
+  background: repeating-radial-gradient(
+      circle at 50% 45%,
+      transparent 0 9rem,
+      #fff3 9rem calc(9rem + 1px)
+    )
+    var(--orange);
+}
+.cta-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(5rem, 9vw, 8rem) var(--pad) 4rem;
+}
+.cta-badge {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font-size: 0.8rem;
+}
+.cta h2 {
+  font-size: clamp(2.5rem, 9vw, 8.5rem);
+  line-height: 1.05;
+}
+.cta h2 .accent {
+  color: var(--lime);
+  font-size: 1.15em;
+}
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.float {
+  position: absolute;
+  font-size: clamp(3rem, 10vw, 10rem);
+  line-height: 1;
+}
+.hotdog {
+  top: 2rem;
+  right: 3%;
+  rotate: -20deg;
+}
+.nugget {
+  bottom: 5rem;
+  left: 3%;
+  rotate: 15deg;
+}
+@media (max-width: 600px) {
+  .cta-body {
+    padding: 4rem var(--pad) 3.5rem;
+  }
+  .hotdog {
+    top: 1rem;
+    right: 4%;
+    font-size: 2.5rem;
+  }
+  .nugget {
+    bottom: 4.5rem;
+    left: 4%;
+    font-size: 2.5rem;
+  }
+}

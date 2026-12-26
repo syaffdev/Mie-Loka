@@ -1,0 +1,140 @@
+.meal {
+  padding: clamp(5rem, 8vw, 7rem) var(--pad);
+  background: var(--cream);
+}
+.meal-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  min-height: clamp(30rem, 48vw, 46rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  gap: 2rem;
+  background:
+    url("./assets/meal.jpg") center 25% / cover no-repeat,
+    linear-gradient(135deg, #5b919c, #86b4d4);
+  color: #fff;
+}
+.meal-title {
+  grid-column: 1 / -1;
+  text-shadow: 0 2px 12px #0006;
+}
+.meal-title p {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+}
+.meal-title h2 {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+}
+.meal-title em {
+  font-style: normal;
+}
+
+.ticket {
+  justify-self: start;
+  align-self: end;
+  width: min(100%, 18rem);
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--green);
+}
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+.ticket .logo {
+  font-size: 0.7rem;
+}
+.ticket h3 {
+  font: 500 1.35rem/1.2 var(--font-body);
+}
+.ticket h3 span {
+  opacity: 0.4;
+}
+.ticket p {
+  font-size: 0.75rem;
+}
+
+.meal-cta {
+  align-self: end;
+  display: flex;
+  gap: 0.4rem;
+}
+.meal-book {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--green);
+  transition: background 0.2s;
+}
+.meal-book:hover {
+  background: var(--lime);
+}
+
+@media (max-width: 600px) {
+  .meal {
+    padding: 3rem var(--pad);
+  }
+  .meal-banner {
+    grid-template-columns: 1fr;
+    min-height: 26rem;
+    border-radius: 1.5rem;
+  }
+  .ticket {
+    width: 100%;
+    min-height: 11rem;
+  }
+  .meal-book:first-child {
+    flex: 1;
+  }
+}
+/* muat 1 layar */
+@media (min-width: 601px) {
+  .meal {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+  .meal-banner {
+    min-height: min(46rem, calc(100vh - 9rem));
+    min-height: min(46rem, calc(100svh - 9rem));
+  }
+  .meal-title h2 {
+    font-size: clamp(2rem, 4vw, 3.75rem);
+  }
+  .ticket {
+    width: 21rem;
+    min-height: 12rem;
+  }
+}
+
+/* kontras judul */
+/* .meal-banner {
+  background:
+    linear-gradient(115deg, #000a, #0000 50%),
+    url("/meal.jpg") center / cover,
+    #5b919c;
+} */
+/* gradasi, tanpa nimpa foto */
+.meal-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #000a, #0000 50%);
+}
+.meal-banner > * {
+  position: relative;
+}

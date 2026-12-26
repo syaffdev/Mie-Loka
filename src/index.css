@@ -1,0 +1,103 @@
+:root {
+  --orange: #ff5a1f;
+  --green: #0b5d3b;
+  --lime: #dff45a;
+  --cream: #f8ebd3;
+  --card: #fff5ea;
+
+  --font-display: "Unbounded", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-accent: "Instrument Serif", serif;
+
+  --pad: clamp(1rem, 5vw, 3.5rem);
+  --radius: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--green);
+  overflow-x: hidden;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.btn-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+.btn-green {
+  background: var(--green);
+  color: var(--cream);
+}
+.btn-green .btn-icon {
+  background: var(--cream);
+  color: var(--green);
+}
+.btn-lime {
+  background: var(--lime);
+  color: var(--green);
+}
+.btn-lime .btn-icon {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* checkerboard */
+.checker {
+  height: 56px;
+  background: conic-gradient(
+      var(--a) 25%,
+      var(--b) 0 50%,
+      var(--a) 0 75%,
+      var(--b) 0
+    )
+    0 0 / 56px 56px;
+}
