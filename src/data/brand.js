@@ -1,5 +1,5 @@
 export const brand = {
-    name: 'Mie Nusantara',
+    name: 'Mie Loka',
     hours: '10.00-22.00',
     email: 'example@gmail.com',
     phone: '085161575778',
